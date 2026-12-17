@@ -2,7 +2,7 @@ const landmarks={'6.2':['09:14','Turning numbers into an aim'],'6.1':['06:28','M
 const baseRef=reference,baseSubmit=submitChatPrompt,baseCase=practiceCase
 reference=function(id){baseRef(id);if(landmarks[id])el('reading').querySelector('h2').insertAdjacentHTML('afterend','<p class="study">Video '+id+' · '+landmarks[id].join(' — ')+'</p>')}
 let memory={},mic,active=false,cloudBusy=false
-const keyName='studio-learning-v2'
+const keyName='studio-learning-v2'+location.search
 function remember(){
  try{if(el('keep').checked)localStorage.setItem(keyName,JSON.stringify({...memory,person:state.persona,level:state.level}));else localStorage.removeItem(keyName)}catch{el('report').textContent='Storage unavailable.'}
 }
@@ -47,9 +47,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  el(x.level==='experienced'?'level-experienced':'level-beginner').click()
  el('resume').textContent='Resume '+x.last;el('resume').onclick=()=>reference(x.last)
  }}catch{}
- el('keep').onchange=()=>{memory.last??='0.1';remember()}
- el('simplify').onclick=()=>{adapt(false,memory.last||'0.1');submitChatPrompt('Explain '+memory.last+' more simply with another example')}
- el('ready').onclick=()=>adapt(true,memory.last||'0.1')
+ el('keep').onchange=()=>{memory.last??=db.lessons[0].id;remember()}
+ el('simplify').onclick=()=>{adapt(false,memory.last||db.lessons[0].id);submitChatPrompt('Explain '+memory.last+' more simply with another example')}
+ el('ready').onclick=()=>adapt(true,memory.last||db.lessons[0].id)
  el('talk').onclick=()=>{if(active)return endTalk();if(!(window.SpeechRecognition||window.webkitSpeechRecognition)||!window.speechSynthesis)return endTalk('Voice requires a speech-enabled browser.');active=true;el('talk').textContent='Stop voice';listen()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)endTalk()})
  el('clear-chat-btn').addEventListener('click',()=>endTalk())
