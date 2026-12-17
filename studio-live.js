@@ -73,6 +73,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  const work=el('draft-textarea').value
  if(!work.trim()||work.length>20000){el('feedbackAI').textContent='Use 1–20,000 characters.';return}
  el('reviewAI').disabled=true;el('feedbackAI').textContent='Reviewing…'
- try{el('feedbackAI').textContent=(await coachAPI({kind:'draft',work,criteria:db.checks[el('draft-module-select').selectedIndex],person:state.persona})).answer}catch{el('feedbackAI').textContent='Gemini unavailable. Use the local checklist.'}finally{el('reviewAI').disabled=false}}
+ try{el('feedbackAI').textContent=(await coachAPI({kind:'draft',work,criteria:db.checks[el('draft-module-select').selectedIndex],person:state.persona})).answer}catch{el('feedbackAI').textContent='Gemini unavailable. Use the local checklist.'}finally{el('reviewAI').disabled=el('cloud').disabled}}
  coachAPI({kind:'health'}).then(x=>{if(!x.ready)throw Error();el('reviewAI').disabled=false;el('cloud').disabled=false;el('cloudlabel').textContent='Use Gemini for this conversation'}).catch(()=>el('cloudlabel').textContent='Gemini offline · Lecture search available')
 })

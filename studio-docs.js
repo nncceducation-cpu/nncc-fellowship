@@ -19,6 +19,7 @@ async function extractDraft(f){
 }
 async function coachAPI(b,token){
  const res=await fetch(PORTAL_CONFIG.SUPABASE_URL+'/functions/v1/research-coach',{method:'POST',headers:{'Content-Type':'application/json',apikey:PORTAL_CONFIG.SUPABASE_ANON_KEY,...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(b),signal:AbortSignal.timeout(50000)})
+ if(res.status===502&&(await res.clone().json()).provider===402){document.getElementById('cloud')?.removeAttribute('checked');for(const id of ['cloud','reviewAI']){const item=document.getElementById(id);if(item){item.checked=false;item.disabled=true}}const label=document.getElementById('cloudlabel');if(label)label.textContent='Gemini billing unavailable. Lecture search remains active.';throw Error('Gemini billing unavailable.')}
  if(!res.ok)throw Error(res.status===429?'Daily limit reached.':'Service unavailable or access denied.')
  return res.json()
 }
