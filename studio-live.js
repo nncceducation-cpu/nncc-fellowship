@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  el('keep').onchange=()=>{memory.last??=db.lessons[0].id;remember()}
  el('simplify').onclick=()=>{adapt(false,memory.last||db.lessons[0].id);submitChatPrompt('Explain '+memory.last+' more simply with another example')}
  el('ready').onclick=()=>adapt(true,memory.last||db.lessons[0].id)
- el('talk').onclick=()=>{if(active)return endTalk();if(!(window.SpeechRecognition||window.webkitSpeechRecognition)||!window.speechSynthesis)return endTalk('Voice requires a speech-enabled browser.');active=true;el('talk').textContent='Stop voice';listen()}
+ el('talk').onclick=()=>{if(active)return endTalk();stopSpeech();if(!(window.SpeechRecognition||window.webkitSpeechRecognition)||!window.speechSynthesis)return endTalk('Voice requires a speech-enabled browser.');active=true;el('talk').textContent='Stop voice';listen()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)endTalk()})
  el('clear-chat-btn').addEventListener('click',()=>endTalk())
  el('draft-textarea').insertAdjacentHTML('beforebegin','<label>Import a draft (PDF, DOCX or TXT, ≤8 MB)<input type="file" id="filedraft" accept=".txt,.pdf,.docx"></label><p id="filemsg" role=status></p>')
