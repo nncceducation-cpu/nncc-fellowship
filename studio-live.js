@@ -26,10 +26,12 @@ function listen(){
  el('report').textContent='Listening…';try{mic.start()}catch{endTalk()}
 }
 function say(text,who,again){
- const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)).sort((a,b)=>Number(/Natural|Neural|Premium/i.test(b.name))-Number(/Natural|Neural|Premium/i.test(a.name)))
- const u=new SpeechSynthesisUtterance(text),i=['sharon','urvish','khorshid'].indexOf(who)
- if(v.length)u.voice=v[i%v.length]
- stopSpeech();u.pitch=[1.08,1,.93][i];u.onend=()=>{if(again&&active)listen()};u.onerror=()=>{if(again)endTalk()};playVoice(u)
+ stopSpeech()
+ const u=new SpeechSynthesisUtterance(text)
+ InstructorVoices.apply(u,who)
+ u.onend=()=>{if(again&&active)listen()}
+ u.onerror=()=>{if(again)endTalk()}
+ playVoice(u)
 }
 submitChatPrompt=async function(q){
  if(waiting||cloudBusy||!q.trim())return

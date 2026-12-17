@@ -103,9 +103,9 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
 //# sourceMappingURL=lucide.min.js.map
 
 </script>
-  
-  
-  
+
+
+
   <script>
     tailwind.config = {
       theme: {
@@ -305,11 +305,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
               <input id="voice-rate-slider" type="range" min="0.75" max="3" step="0.05" value="1.2" class="w-full accent-tealbrand h-1.5 bg-linen rounded-lg cursor-pointer" />
             </div>
             <div class="space-y-1">
-              <label for="male-voice-select" class="block text-[11px] text-mutedink">Custom-reply browser male voice</label>
-              <select id="male-voice-select" class="w-full rounded-lg border border-warmborder bg-parchment/50 px-2.5 py-1.5 text-[11px] text-slateink focus:outline-none focus:ring-2 focus:ring-tealbrand/25">
-                <option value="">Auto (best natural male voice)</option>
-              </select>
-            </div>
+              <details style="margin:12px 0;min-width:0"><summary style="cursor:pointer;font-weight:600">Custom reply voices</summary><div id="reply-voices" style="margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr)"></div></details><span>Studio greetings</span></div>
             <div class="grid grid-cols-3 gap-1.5 pt-0.5">
               <button type="button" data-preview-voice="sharon" class="preview-voice-btn px-2 py-1.5 rounded-lg border border-warmborder bg-tealsoft/60 hover:bg-tealsoft text-tealbrand text-[10px] font-medium transition truncate">Sharon</button>
               <button type="button" data-preview-voice="urvish" class="preview-voice-btn px-2 py-1.5 rounded-lg border border-warmborder bg-urvishsoft/70 hover:bg-urvishsoft text-urvish text-[10px] font-medium transition truncate">Urvish</button>
@@ -550,7 +546,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slateink text-white text-xs font-medium shadow-lg"></div>
 
-  <script src="director-voice.js"></script><script>
+  <script src="instructor-voices.js"></script><script src="director-voice.js"></script><script>
     // ==============================
     // 1. GROUNDED COURSE DATA
     // ==============================
@@ -1278,14 +1274,8 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
       khorshid: directorReview("research").url
     };
 
-    const MALE_VOICE_PREFS = {
-      sharon: { pitch: 0.94, label: 'Warm Natural Male' },
-      urvish: { pitch: 0.89, label: 'Methodical Natural Male' },
-      khorshid: { pitch: 0.85, label: 'Calm Director Male' }
-    };
-
     let currentAudioEl = null;
-    let cachedVoices = [];
+
     let speechRate = 1.2;
     const speedKey = 'nncc-instructor-speed';
     try {
@@ -1324,65 +1314,6 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
       window.speechSynthesis.cancel();
       playVoice(next);
     }
-    let selectedVoiceName = '';
-
-    function scoreMaleVoice(v) {
-      const name = (v.name || '').toLowerCase();
-      const lang = (v.lang || '').toLowerCase();
-      if (!lang.startsWith('en')) return -100;
-      // Exclude obvious female / novelty voices
-      const femaleHits = ['female', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'aria', 'jenny', 'zira', 'hazel', 'susan', 'linda', 'heera', 'veena', 'lekha', 'nicky', 'allison', 'ava', 'siri', 'serena', 'martha', 'libby', 'sonia', 'natasha', 'clara', 'neerja'];
-      if (femaleHits.some(f => name.includes(f))) return -50;
-      const noveltyHits = ['albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles', 'cellos', 'deranged', 'good news', 'hysterical', 'junior', 'organ', 'pipe', 'trinoids', 'whisper', 'zarvox', 'espeak'];
-      if (noveltyHits.some(f => name.includes(f))) return -80;
-
-      let score = 0;
-      // Top neural / natural online male voices
-      if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 45;
-      if (name.includes('andrew') || name.includes('brian') || name.includes('christopher') || name.includes('guy') || name.includes('davis') || name.includes('eric') || name.includes('ryan') || name.includes('prabhat')) score += 35;
-      if (name.includes('google uk english male')) score += 38;
-      if (name.includes('google us english') && !name.includes('female')) score += 12;
-      if (['daniel', 'oliver', 'arthur', 'aaron', 'rishi', 'alex', 'tom', 'nathan', 'evan', 'gordon', 'david', 'mark', 'james', 'george', 'sean', 'male'].some(m => name.includes(m))) score += 28;
-      if (lang.includes('en-ca') || lang.includes('en-gb') || lang.includes('en-in') || lang.includes('en-us')) score += 5;
-      return score;
-    }
-
-    function populateMaleVoices() {
-      if (!('speechSynthesis' in window)) return;
-      cachedVoices = window.speechSynthesis.getVoices() || [];
-      const sel = document.getElementById('male-voice-select');
-      if (!sel) return;
-      const ranked = cachedVoices
-        .map(v => ({ v, s: scoreMaleVoice(v) }))
-        .filter(x => x.s > 0)
-        .sort((a, b) => b.s - a.s);
-      const current = sel.value;
-      sel.innerHTML = `<option value="">Auto (best natural male voice)</option>` +
-        ranked.slice(0, 18).map(({ v }) =>
-          `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`
-        ).join('');
-      if (current) sel.value = current;
-    }
-
-    function pickBestMaleVoice(personaId) {
-      if (!cachedVoices.length && 'speechSynthesis' in window) {
-        cachedVoices = window.speechSynthesis.getVoices() || [];
-      }
-      if (selectedVoiceName) {
-        const chosen = cachedVoices.find(v => v.name === selectedVoiceName);
-        if (chosen) return chosen;
-      }
-      const ranked = cachedVoices
-        .map(v => ({ v, s: scoreMaleVoice(v) }))
-        .filter(x => x.s > 0)
-        .sort((a, b) => b.s - a.s);
-      if (!ranked.length) return null;
-      // Give each male instructor a distinct installed male voice when available
-      const idxMap = { sharon: 0, urvish: 1, khorshid: 2 };
-      const pickIdx = Math.min(idxMap[personaId] || 0, ranked.length - 1);
-      return ranked[pickIdx].v;
-    }
-
     function resetDirectorButton(){
       const btn=document.getElementById('directorIntro')
       if(btn) btn.textContent='▶ Prof. Khorshid · AI voice introduction'
@@ -1436,12 +1367,7 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
       }
       stopSpeech();
       const utter = new SpeechSynthesisUtterance(text);
-      const pref = MALE_VOICE_PREFS[personaId] || MALE_VOICE_PREFS.sharon;
-      const chosenVoice = pickBestMaleVoice(personaId);
-      if (chosenVoice) utter.voice = chosenVoice;
-      utter.lang = chosenVoice ? chosenVoice.lang : 'en-US';
-      utter.rate = Math.max(0.75, Math.min(1.25, speechRate + pref.rateOffset));
-      utter.pitch = pref.pitch;
+      InstructorVoices.apply(utter,personaId);
       const stopBtn = document.getElementById('stop-speech-btn');
       utter.onstart = () => stopBtn && stopBtn.classList.remove('hidden');
       utter.onend = () => stopBtn && stopBtn.classList.add('hidden');
@@ -2163,10 +2089,7 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
         document.getElementById('voice-rate-label').textContent = `${speechRate.toFixed(2)}×`;
         if (currentAudioEl) currentAudioEl.playbackRate = speechRate;
       });
-      document.getElementById('male-voice-select').addEventListener('change', e => {
-        selectedVoiceName = e.target.value;
-        showToast(selectedVoiceName ? `Voice set to ${selectedVoiceName}.` : 'Using best available natural male voice.');
-      });
+      InstructorVoices.bind(document.getElementById('reply-voices'),(id,text)=>{if(active)endTalk();speakText(text,id,false)});
       document.querySelectorAll('.preview-voice-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = btn.dataset.previewVoice;
@@ -2174,10 +2097,7 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
           showToast(`Playing ${PERSONAS[pid].shortName} studio male voice.`);
         });
       });
-      if ('speechSynthesis' in window) {
-        populateMaleVoices();
-        window.speechSynthesis.onvoiceschanged = populateMaleVoices;
-      }
+
 
       // Curriculum filters
       document.getElementById('curriculum-search').addEventListener('input', renderCurriculum);
@@ -2315,5 +2235,5 @@ const cases=[
 ['pico','Try this fictional example. For trainees, does a weekly practice session improve four-week retention compared with reading alone? The population is trainees, the intervention is practice, the comparison is reading, and the outcome is retention. How would you measure that outcome?','8.1'],
 ['skewed data','Picture five waiting times in minutes. They are 4, 5, 5, 6 and 80. The mean is 20 minutes, but the median is 5. Which would you use to describe a typical visit, and what would you report about the long wait?','0.5'],
 ['informed consent','Imagine a volunteer who signs a form but cannot describe what will happen. The signature alone tells you little about understanding. How would you invite the volunteer to explain the study in their own words?','0.3']]
-</script><script src="portal-config.js"></script><script src="studio-lib/mammoth.js"></script><script src="studio-docs.js?v=free1"></script><script src="studio-live.js?v=director1"></script><script src=studio-module.js></script></body>
+</script><script src="portal-config.js"></script><script src="studio-lib/mammoth.js"></script><script src="studio-docs.js?v=free1"></script><script src="studio-live.js?v=voices2"></script><script src=studio-module.js></script></body>
 </html>
