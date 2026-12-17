@@ -300,9 +300,9 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[11px]">
                 <label for="voice-rate-slider" class="text-mutedink">Playback speed</label>
-                <span id="voice-rate-label" class="font-medium text-slateink">0.98×</span>
+                <span id="voice-rate-label" class="font-medium text-slateink">1.20×</span>
               </div>
-              <input id="voice-rate-slider" type="range" min="0.82" max="1.18" step="0.02" value="0.98" class="w-full accent-tealbrand h-1.5 bg-linen rounded-lg cursor-pointer" />
+              <input id="voice-rate-slider" type="range" min="0.75" max="3" step="0.05" value="1.2" class="w-full accent-tealbrand h-1.5 bg-linen rounded-lg cursor-pointer" />
             </div>
             <div class="space-y-1">
               <label for="male-voice-select" class="block text-[11px] text-mutedink">Custom-reply browser male voice</label>
@@ -1279,14 +1279,51 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
     };
 
     const MALE_VOICE_PREFS = {
-      sharon: { rateOffset: -0.02, pitch: 0.94, label: 'Warm Natural Male' },
-      urvish: { rateOffset: 0.0, pitch: 0.89, label: 'Methodical Natural Male' },
-      khorshid: { rateOffset: -0.04, pitch: 0.85, label: 'Calm Director Male' }
+      sharon: { pitch: 0.94, label: 'Warm Natural Male' },
+      urvish: { pitch: 0.89, label: 'Methodical Natural Male' },
+      khorshid: { pitch: 0.85, label: 'Calm Director Male' }
     };
 
     let currentAudioEl = null;
     let cachedVoices = [];
-    let speechRate = 0.98;
+    let speechRate = 1.2;
+    const speedKey = 'nncc-instructor-speed';
+    try {
+      const saved = Number(localStorage.getItem(speedKey));
+      if (saved >= .75 && saved <= 3) speechRate = saved;
+    } catch {}
+    let speakingNow = null;
+    function playVoice(utter, offset = 0) {
+      const session = {utter, offset};
+      speakingNow = session;
+      utter.rate = speechRate;
+      utter.onboundary = event => {
+        if (event.charIndex >= 0 && event.charIndex < utter.text.length)
+          session.offset = event.charIndex;
+      };
+      for (const key of ['onend', 'onerror']) {
+        const finish = utter[key];
+        utter[key] = event => {
+          if (speakingNow !== session) return;
+          speakingNow = null;
+          finish?.(event);
+        };
+        session[key] = finish;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+    function changeVoiceSpeed() {
+      if (!speakingNow || speakingNow.utter.rate === speechRate) return;
+      const previous = speakingNow;
+      const old = previous.utter;
+      const next = new SpeechSynthesisUtterance(old.text.slice(previous.offset));
+      for (const key of ['lang','voice','pitch','volume','onstart']) next[key] = old[key];
+      next.onend = previous.onend;
+      next.onerror = previous.onerror;
+      speakingNow = null;
+      window.speechSynthesis.cancel();
+      playVoice(next);
+    }
     let selectedVoiceName = '';
 
     function scoreMaleVoice(v) {
@@ -1347,6 +1384,7 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
     }
 
     function stopSpeech() {
+      speakingNow = null;
       if (currentAudioEl) {
         try { currentAudioEl.pause(); currentAudioEl.currentTime = 0; } catch (e) {}
         currentAudioEl = null;
@@ -1396,7 +1434,7 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
       utter.onstart = () => stopBtn && stopBtn.classList.remove('hidden');
       utter.onend = () => stopBtn && stopBtn.classList.add('hidden');
       utter.onerror = () => stopBtn && stopBtn.classList.add('hidden');
-      window.speechSynthesis.speak(utter);
+      playVoice(utter);
     }
 
     // ==============================
@@ -2101,7 +2139,14 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
         document.getElementById('context-video-pill').classList.remove('inline-flex');
       });
       document.getElementById('stop-speech-btn').addEventListener('click', stopSpeech);
-      document.getElementById('voice-rate-slider').addEventListener('input', e => {
+      const speedSlider = document.getElementById('voice-rate-slider');
+      speedSlider.value = speechRate;
+      document.getElementById('voice-rate-label').textContent = speechRate.toFixed(2) + '×';
+      speedSlider.addEventListener('change', () => {
+        try { localStorage.setItem(speedKey, String(speechRate)); } catch {}
+        changeVoiceSpeed();
+      });
+      speedSlider.addEventListener('input', e => {
         speechRate = Number(e.target.value);
         document.getElementById('voice-rate-label').textContent = `${speechRate.toFixed(2)}×`;
         if (currentAudioEl) currentAudioEl.playbackRate = speechRate;
@@ -2250,5 +2295,5 @@ const cases=[
 ['pico','Try this fictional example. For trainees, does a weekly practice session improve four-week retention compared with reading alone? The population is trainees, the intervention is practice, the comparison is reading, and the outcome is retention. How would you measure that outcome?','8.1'],
 ['skewed data','Picture five waiting times in minutes. They are 4, 5, 5, 6 and 80. The mean is 20 minutes, but the median is 5. Which would you use to describe a typical visit, and what would you report about the long wait?','0.5'],
 ['informed consent','Imagine a volunteer who signs a form but cannot describe what will happen. The signature alone tells you little about understanding. How would you invite the volunteer to explain the study in their own words?','0.3']]
-</script><script src="portal-config.js"></script><script src="studio-lib/mammoth.js"></script><script src="studio-docs.js?v=free1"></script><script src="studio-live.js?v=free1"></script><script src=studio-module.js></script></body>
+</script><script src="portal-config.js"></script><script src="studio-lib/mammoth.js"></script><script src="studio-docs.js?v=free1"></script><script src="studio-live.js?v=speed3"></script><script src=studio-module.js></script></body>
 </html>

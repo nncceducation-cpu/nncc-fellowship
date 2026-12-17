@@ -14,7 +14,7 @@ function adapt(good,id){
 }
 practiceCase=function(i,p){baseCase(i,p);if(p!=null)adapt(p===panels[i][3],panels[i][5])}
 function endTalk(msg='Voice off'){
- active=false;mic?.abort();window.speechSynthesis?.cancel();el('talk').textContent='Start voice';el('report').textContent=msg
+ active=false;mic?.abort();stopSpeech();el('talk').textContent='Start voice';el('report').textContent=msg
 }
 function listen(){
  if(!active)return
@@ -29,7 +29,7 @@ function say(text,who,again){
  const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)).sort((a,b)=>Number(/Natural|Neural|Premium/i.test(b.name))-Number(/Natural|Neural|Premium/i.test(a.name)))
  const u=new SpeechSynthesisUtterance(text),i=['sharon','urvish','khorshid'].indexOf(who)
  if(v.length)u.voice=v[i%v.length]
- u.rate=[.92,1,.88][i];u.pitch=[1.08,1,.93][i];u.onend=()=>{if(again&&active)listen()};u.onerror=()=>{if(again)endTalk()};speechSynthesis.speak(u)
+ stopSpeech();u.pitch=[1.08,1,.93][i];u.onend=()=>{if(again&&active)listen()};u.onerror=()=>{if(again)endTalk()};playVoice(u)
 }
 submitChatPrompt=async function(q){
  if(waiting||cloudBusy||!q.trim())return
