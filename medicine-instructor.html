@@ -45,5 +45,33 @@ topics.onchange=coach.onchange=()=>{halt();$('log').replaceChildren();explain()}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();halt();ask(e.target.elements[0].value);e.target.reset()}
 $('file').onchange=async e=>{try{$('draft').value=await extractDraft(e.target.files[0]);$('feedback').textContent='Imported. Verify the text before review.'}catch{$('feedback').textContent='Use a text PDF, DOCX or TXT under 8 MB.'}}
 $('review').onclick=()=>{let t=$('draft').value.trim(),r=current(),a=r[6].split(','),missing=a.filter(x=>!t.toLowerCase().includes(x));$('feedback').textContent=t?'Keyword check only. '+(missing.length?'Consider addressing '+missing.join(', ')+'.':'All checklist terms appear. Verify their meaning.')+'\n'+r[2]+'\n'+r[3]:'Enter a draft first.'}
+const checklist=$('review').onclick
+$('review').onclick=async()=>{
+ checklist()
+ const t=$('draft').value.trim(),r=current(),out=$('feedback')
+ if(!t||!window.LanguageModel||t.length>20000)return
+ const initial=out.textContent
+ $('review').disabled=true
+ try{
+  if(await LanguageModel.availability()==='available'){
+   const feedback=await localReview(r[1]+'\n'+r[2]+'\n'+r[6],t,false)
+   if(current()===r&&$('draft').value.trim()===t)out.textContent=initial+'\n\n'+feedback
+  }
+ }catch{}finally{$('review').disabled=false}
+}
+const guided=ask
+let turn=0
+ask=async q=>{
+ const id=++turn
+ if(!window.LanguageModel||live||$('options').children.length||/quiz|test me|simpl|next topic|challenge me/i.test(q))return guided(q)
+ let model
+ try{
+  if(await LanguageModel.availability()!=='available')return guided(q)
+  const r=current()
+  model=await LanguageModel.create()
+  const answer=await model.prompt('You are a simulated healthcare education tutor. Style: '+coach.selectedOptions[0].text+'. Use only the supplied study notes, ask a follow-up, and decline patient-specific advice or completing graded work. If unsupported, say so. Limit to 90 words. Study notes: '+JSON.stringify(scope.map(x=>x.slice(0,3)))+' Current topic: '+r[1]+' Previous explanation: '+last+' Learner question: '+q)
+  if(id===turn&&current()===r){say(q,true);say('On-device AI · Check against the lesson\n'+answer)}
+ }catch{if(id===turn)guided(q)}finally{model?.destroy()}
+}
 explain()
 </script></html>
