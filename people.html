@@ -231,7 +231,7 @@
             <details class="compact-picker" data-picker><summary><span data-picker-label>Select groups (0)</span></summary><div class="compact-picker-panel"><input class="picker-search" type="search" placeholder="Search groups" aria-label="Search groups"><div class="checklist" id="am-groups">${S.groups.map(g=>`<label data-picker-option><input type="checkbox" class="am-group" value="${g.id}"> ${esc(g.name)}</label>`).join("")||'<span class="small-link">No groups have been created.</span>'}</div></div></details></div>
           <div class="field"><label>Course access starts</label><input id="am-start" type="date"></div>
           <div class="field"><label>Course access expires (optional)</label><input id="am-expiry" type="date"></div>
-          <div class="field" style="grid-column:1/-1"><label style="font-weight:500"><input type="checkbox" id="am-welcome" checked> Send a welcome email (sign-in link + instructions, from Dr. Khorshid Mohammad)</label></div>
+          <div class="field" style="grid-column:1/-1"><label style="font-weight:500"><input type="checkbox" id="am-welcome" checked> Send a welcome email (sign-in link + instructions, from Prof. Khorshid Mohammad)</label></div>
           <button class="btn" id="am-go">Add member</button>
         </div>
       </section>
@@ -255,7 +255,7 @@
           <div class="field" style="margin-top:8px"><label>Also enrol every imported user in these courses</label>
             <div class="checklist" id="imp-courses"></div></div>
           <label style="display:block;margin-top:8px;font-size:13.5px;font-weight:500"><input type="checkbox" id="imp-auto"> Also try to auto-enrol from the "modules interested" column (matched to course titles)</label>
-          <label style="display:block;margin-top:8px;font-size:13.5px;font-weight:500"><input type="checkbox" id="imp-welcome" checked> Email each new member a welcome message with a sign-in link (from Dr. Khorshid Mohammad)</label>
+          <label style="display:block;margin-top:8px;font-size:13.5px;font-weight:500"><input type="checkbox" id="imp-welcome" checked> Email each new member a welcome message with a sign-in link (from Prof. Khorshid Mohammad)</label>
           <button class="btn" id="imp-go" style="margin-top:12px">Import users</button>
         </div>
       </section></div>`;
@@ -498,7 +498,7 @@
     }
     return __supportEmail;
   }
-  // Automatic welcome email (sign-in link + instructions) from Dr. Khorshid Mohammad
+  // Automatic welcome email (sign-in link + instructions) from Prof. Khorshid Mohammad
   let __supportEmail=null;
   async function welcomeEmail(email, name){
     if(!email) return {error:"no email"};
@@ -514,8 +514,8 @@
         '3. Open the <b>Courses</b> area to begin your modules.<br><br>'+
         '<a href="'+link+'" style="background:#0f8a8a;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:600">Sign in to the portal</a><br><br>'+
         'This sign-in link expires within the hour. If it does, use “Forgot password” on the sign-in page, or simply reply to this email and we will send you a new one.<br><br>'+
-        'Warm regards,<br><b>Dr. Khorshid Mohammad</b><br><span style="color:#54616e">Program Director, Harvey Sarnat NNCC Fellowship</span>';
-      return await sendEmailTo("Welcome to the Harvey Sarnat NNCC Fellowship portal", html, [{email}], { fromName:"Dr. Khorshid Mohammad", replyTo:__supportEmail||undefined });
+        'Warm regards,<br><b>Prof. Khorshid Mohammad</b><br><span style="color:#54616e">Program Director, Harvey Sarnat NNCC Fellowship</span>';
+      return await sendEmailTo("Welcome to the Harvey Sarnat NNCC Fellowship portal", html, [{email}], { fromName:"Prof. Khorshid Mohammad", replyTo:__supportEmail||undefined });
     }catch(e){ return {error:String(e&&e.message||e)}; }
   }
   async function expressSignin(email, btn){   // copy link to clipboard
@@ -783,9 +783,9 @@
         }).map(e=>({email:byId[e.user_id].email,user_id:e.user_id}));
         if(!recipients.length) return flash("No active incomplete learners need a reminder.","info");
         const c=S.courses.find(x=>x.id===course())||{}, link=location.origin+"/learning.html?course="+course();
-        const html=`Hello,<br><br>This is a friendly reminder to continue <b>${esc(c.title||"your NNCC course")}</b>.<br><br><a href="${link}" style="background:#0f8a8a;color:#fff;padding:11px 20px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:600">Continue learning</a><br><br>Your progress is saved, so you can resume where you stopped.<br><br>Warm regards,<br><b>Dr. Khorshid Mohammad</b>`;
+        const html=`Hello,<br><br>This is a friendly reminder to continue <b>${esc(c.title||"your NNCC course")}</b>.<br><br><a href="${link}" style="background:#0f8a8a;color:#fff;padding:11px 20px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:600">Continue learning</a><br><br>Your progress is saved, so you can resume where you stopped.<br><br>Warm regards,<br><b>Prof. Khorshid Mohammad</b>`;
         const btn=$("#en-remind-all"), original=btn.textContent; btn.disabled=true; btn.textContent="Sending…";
-        const res=await sendEmailTo(`Reminder: continue ${c.title||"your NNCC course"}`,html,recipients,{fromName:"Dr. Khorshid Mohammad",replyTo:await supportEmail()||undefined});
+        const res=await sendEmailTo(`Reminder: continue ${c.title||"your NNCC course"}`,html,recipients,{fromName:"Prof. Khorshid Mohammad",replyTo:await supportEmail()||undefined});
         btn.disabled=false; btn.textContent=original;
         flash(res&&res.ok?`Reminder sent to ${res.sent}/${res.total} learner(s).`:esc((res&&res.error)||"Reminders could not be sent."),res&&res.ok?"ok":"err");
       });
@@ -795,9 +795,9 @@
       const c=S.courses.find(x=>x.id===cid)||{}, pct=progress.total?Math.round(progress.done/progress.total*100):0;
       const expiry=enrollment.expires_at?`<br><b>Access expires:</b> ${fmtDate(enrollment.expires_at)}`:"";
       const link=location.origin+"/learning.html?course="+cid;
-      const html=`Hello ${esc((member.full_name||"").split(/\s+/)[0]||"there")},<br><br>This is a friendly reminder to continue <b>${esc(c.title||"your NNCC course")}</b>.<br><br><b>Progress:</b> ${progress.done}/${progress.total} lessons (${pct}%)${expiry}<br><br><a href="${link}" style="background:#0f8a8a;color:#fff;padding:11px 20px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:600">Continue learning</a><br><br>Your progress is saved, so you can resume where you stopped.<br><br>Warm regards,<br><b>Dr. Khorshid Mohammad</b>`;
+      const html=`Hello ${esc((member.full_name||"").split(/\s+/)[0]||"there")},<br><br>This is a friendly reminder to continue <b>${esc(c.title||"your NNCC course")}</b>.<br><br><b>Progress:</b> ${progress.done}/${progress.total} lessons (${pct}%)${expiry}<br><br><a href="${link}" style="background:#0f8a8a;color:#fff;padding:11px 20px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:600">Continue learning</a><br><br>Your progress is saved, so you can resume where you stopped.<br><br>Warm regards,<br><b>Prof. Khorshid Mohammad</b>`;
       const original=btn.textContent; btn.disabled=true; btn.textContent="Sending…";
-      const res=await sendEmailTo(`Reminder: continue ${c.title||"your NNCC course"}`,html,[{email:member.email,user_id:member.id}],{fromName:"Dr. Khorshid Mohammad",replyTo:await supportEmail()||undefined});
+      const res=await sendEmailTo(`Reminder: continue ${c.title||"your NNCC course"}`,html,[{email:member.email,user_id:member.id}],{fromName:"Prof. Khorshid Mohammad",replyTo:await supportEmail()||undefined});
       btn.disabled=false; btn.textContent=original;
       flash(res&&res.ok?`Reminder sent to ${esc(member.email)}.`:esc((res&&res.error)||"Reminder could not be sent."),res&&res.ok?"ok":"err");
     }

@@ -102,7 +102,7 @@
 
   // Custom branding (uploaded by admin in Admin → Certificate design)
   const { data:ss } = await sb.from("site_settings").select("*").eq("id",1).maybeSingle();
-  const sigName = (ss&&ss.cert_sig_name) || "Dr. Khorshid Mohammad";
+  const sigName = (ss&&ss.cert_sig_name) || "Prof. Khorshid Mohammad";
   const sigTitle= (ss&&ss.cert_sig_title) || "Program Director";
   const sigImg  = ss&&ss.cert_sig_url;
   const name = esc(prof.full_name||prof.email);

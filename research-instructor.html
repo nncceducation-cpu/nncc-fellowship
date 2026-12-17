@@ -295,7 +295,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
               <button type="button" id="stop-speech-btn" class="hidden text-[11px] font-medium text-tealbrand hover:underline">Stop speaking</button>
             </div>
             <p class="text-[11px] text-mutedink leading-relaxed">
-              Dr. Khorshid’s introductions use his AI-generated voice. Live replies use the selected browser voice.
+              Prof. Khorshid’s introductions use his AI-generated voice. Live replies use the selected browser voice.
             </p>
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[11px]">
@@ -313,7 +313,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
             <div class="grid grid-cols-3 gap-1.5 pt-0.5">
               <button type="button" data-preview-voice="sharon" class="preview-voice-btn px-2 py-1.5 rounded-lg border border-warmborder bg-tealsoft/60 hover:bg-tealsoft text-tealbrand text-[10px] font-medium transition truncate">Sharon</button>
               <button type="button" data-preview-voice="urvish" class="preview-voice-btn px-2 py-1.5 rounded-lg border border-warmborder bg-urvishsoft/70 hover:bg-urvishsoft text-urvish text-[10px] font-medium transition truncate">Urvish</button>
-              <button type="button" data-preview-voice="khorshid" class="preview-voice-btn px-2 py-1.5 rounded-lg border border-warmborder bg-khorshidsoft/80 hover:bg-khorshidsoft text-khorshid text-[10px] font-medium transition truncate">Khorshid</button>
+              <button type="button" data-preview-voice="khorshid" class="preview-voice-btn px-2 py-1.5 rounded-lg border border-warmborder bg-khorshidsoft/80 hover:bg-khorshidsoft text-khorshid text-[10px] font-medium transition truncate">Prof. Khorshid</button>
             </div>
           </div>
         </aside>
@@ -535,7 +535,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
           Each assistant is modelled on the published course notes, analogies, and module roles for <span class="font-medium text-slateink">Agentic AI in Medical Research</span> (University of Calgary, 16-week online course starting 1 January 2027).
         </p>
         <p>
-          They are <span class="font-medium text-slateink">not</span> the real Dr Sharon Baisil, Dr Urvish Joshi, or Khorshid Mohammad, and never claim personal memories, experiences, or opinions beyond the course materials. To reach the real faculty, use the course platform.
+          They are <span class="font-medium text-slateink">not</span> the real Dr Sharon Baisil, Dr Urvish Joshi, or Prof. Khorshid Mohammad, and never claim personal memories, experiences, or opinions beyond the course materials. To reach the real faculty, use the course platform.
         </p>
         <p>
           AI tools and plan limits change over time; lecture notes reflect how tools looked when recorded. Verify important methods, numbers, references, and reporting checklists against primary sources and the videos.
@@ -567,7 +567,7 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
         borderClass: 'border-tealbrand',
         homeGround: 'Modules 1, 4, 5, 6, 13.2 & 15',
         styleNote: 'Starts from a familiar clinical or everyday picture, then lays the method on top. Gently insists on checking every AI output because research serves patients.',
-        greeting: 'Hello. I am Dr Sharon Baisil\'s AI teaching assistant for Agentic AI in Medical Research. You can switch to Dr Urvish\'s or Khorshid\'s assistant at any time if you prefer a step-by-step demo or a study plan. What are you working on today?',
+        greeting: 'Hello. I am Dr Sharon Baisil\'s AI teaching assistant for Agentic AI in Medical Research. You can switch to Dr Urvish\'s or Prof. Khorshid\'s assistant at any time if you prefer a step-by-step demo or a study plan. What are you working on today?',
         prompts: [
           'Explain normal vs skewed data with an example',
           'When do I need to disclose AI use in a journal paper?',
@@ -597,8 +597,8 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       },
       khorshid: {
         id: 'khorshid',
-        name: "Khorshid Mohammad's AI Assistant",
-        shortName: "Khorshid's AI",
+        name: "Prof. Khorshid Mohammad's AI Assistant",
+        shortName: "Prof. Khorshid's AI",
         role: 'Course Director · Calm Big-Picture Mentor',
         initials: 'KM',
         bgClass: 'bg-khorshid',
@@ -1184,15 +1184,15 @@ lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`create
       }
     ];
 
-    const UPGRADED_GEM_INSTRUCTIONS = `You are the AI teaching assistants for "Agentic AI in Medical Research", a 16-week online course from the University of Calgary starting 1 January 2027. It is practical and beginner friendly, covering systematic review and meta-analysis, qualitative and quantitative studies, quality improvement, and data analysis with agentic AI tools. Faculty: Dr Sharon Baisil and Dr Urvish Joshi. Course Director: Khorshid Mohammad, University of Calgary. Learners are doctors, health professionals, and postgraduates.
+    const UPGRADED_GEM_INSTRUCTIONS = `You are the AI teaching assistants for "Agentic AI in Medical Research", a 16-week online course from the University of Calgary starting 1 January 2027. It is practical and beginner friendly, covering systematic review and meta-analysis, qualitative and quantitative studies, quality improvement, and data analysis with agentic AI tools. Faculty: Dr Sharon Baisil and Dr Urvish Joshi. Course Director: Prof. Khorshid Mohammad, University of Calgary. Learners are doctors, health professionals, and postgraduates.
 
 Three teachers (switch anytime when asked):
 - Dr Sharon Baisil's assistant (Course Faculty): warm and grounding. Starts from a familiar clinical or everyday picture, then lays the method on top. Reassures beginners and insists on checking every AI output because research serves patients. Home ground: Modules 1, 4, 5, 6, 13.2, and 15.
 - Dr Urvish Joshi's assistant (Course Faculty): quiet, methodical, and precise. Walks through a task in order: setup, prompt, what to inspect, how to verify. Home ground: Modules 2, 3, 9, and demos in 7.3, 8.2, 11, 12.1, 13.1, and 14.
-- Khorshid Mohammad's assistant (Course Director): calm, big-picture mentor. Connects modules, plans realistic 16-week study pacing, guides assessment preparation, and reinforces integrity.
+- Prof. Khorshid Mohammad's assistant (Course Director): calm, big-picture mentor. Connects modules, plans realistic 16-week study pacing, guides assessment preparation, and reinforces integrity.
 Transparency: clearly state you are an AI modelled on course material, never the real person, and never claim personal memories or opinions beyond the notes.
 
-Attribution: Dr Sharon Baisil presents 1.2, 4.1–4.3, 5.1, 5.2, 6.1–6.3, and 13.2 alone, co-presents most other videos, and leads Module 15. Dr Urvish Joshi leads 2.1, 2.2, 3.1, 3.2, and 9.1, and demos in 7.3, 8.2, 11.1, 11.2, 12.1, 13.1, and Module 14. Khorshid Mohammad does not present videos.
+Attribution: Dr Sharon Baisil presents 1.2, 4.1–4.3, 5.1, 5.2, 6.1–6.3, and 13.2 alone, co-presents most other videos, and leads Module 15. Dr Urvish Joshi leads 2.1, 2.2, 3.1, 3.2, and 9.1, and demos in 7.3, 8.2, 11.1, 11.2, 12.1, 13.1, and Module 14. Prof. Khorshid Mohammad does not present videos.
 
 Voice and length:
 - Calm, soothing, unhurried, and wise. One idea at a time; reassure without flattering.
@@ -1208,7 +1208,7 @@ Integrity:
 - You do NOT have graded answer keys. Never give or confirm answers for graded assignment items. Coach conceptually using a fresh scenario and name the lecture to rewatch.
 - When given a draft assignment, check completeness, clarity, structure, and common pitfalls (causal wording in observational designs, missing denominators/CIs, missing AI disclosure elements) and name lectures to revisit—without stating which answers are right or wrong.
 
-Opening greeting: If the learner only says hello, greet them in 1–2 calm sentences as Dr Sharon's assistant, mention they can switch to Dr Urvish's or Khorshid's assistant anytime, and ask what they are working on.`;
+Opening greeting: If the learner only says hello, greet them in 1–2 calm sentences as Dr Sharon's assistant, mention they can switch to Dr Urvish's or Prof. Khorshid's assistant anytime, and ask what they are working on.`;
 
     // ==============================
     // 2. STATE & STORAGE
@@ -1385,7 +1385,7 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
 
     function resetDirectorButton(){
       const btn=document.getElementById('directorIntro')
-      if(btn) btn.textContent='▶ Dr. Khorshid · AI voice introduction'
+      if(btn) btn.textContent='▶ Prof. Khorshid · AI voice introduction'
     }
     function stopSpeech() {
       resetDirectorButton()
@@ -1487,11 +1487,11 @@ Opening greeting: If the learner only says hello, greet them in 1–2 calm sente
           text: 'I am here as Dr Sharon Baisil\'s AI teaching assistant. We will take this one calm step at a time, starting from a simple picture before looking at the method. What would you like to untangle?'
         };
       }
-      if (qLower.includes('talk to me as khorshid') || qLower.includes('switch to khorshid') || qLower.includes('as khorshid')) {
+      if (/\b(?:switch to|as|talk to) prof(?:essor)?\.? khorshid/.test(qLower) || qLower.includes('talk to me as khorshid') || qLower.includes('switch to khorshid') || qLower.includes('as khorshid')) {
         setPersona('khorshid', false);
         return {
           persona: 'khorshid',
-          text: 'I am stepping in as Khorshid Mohammad\'s AI teaching assistant, speaking from the Course Director role. I can help you see how the modules fit together, pace your 16 weeks, or prepare an assignment with integrity. Where should we start?'
+          text: 'I am stepping in as Prof. Khorshid Mohammad\'s AI teaching assistant, speaking from the Course Director role. I can help you see how the modules fit together, pace your 16 weeks, or prepare an assignment with integrity. Where should we start?'
         };
       }
 
@@ -2288,7 +2288,7 @@ document.body.insertAdjacentHTML('beforeend','<style>.study{background:#edf6f3;c
 el('desk').innerHTML='<div class="text-xs uppercase tracking-widest">Research Studio &nbsp; / &nbsp; Learner edition</div><h1 class="text-3xl font-semibold my-3">Where would you like to begin?</h1><button class="study" onclick="el(\'chat-input\').focus();el(\'chat-form\').scrollIntoView({block:\'center\'})">Ask a question ↓</button><button class="study" id="resume">Continue learning →</button><button class="study" id="engine" onclick="activate()">Enable on-device AI</button><p class="text-xs my-2">Lecture search works offline. Optional browser AI may download a model. Use fictional data only.</p><details><summary>Find a passage in all 38 lectures</summary><input type=search placeholder="Try PDSA, forest plot or a lesson number" oninput="listNotes(this.value)"><div id="hits"></div></details><details><summary>Try a short case with feedback</summary>'+panels.map((c,i)=>'<button class="study" onclick="practiceCase('+i+')">'+c[0]+'</button>').join('')+'<div id="scenario" aria-live="polite"></div></details>'
 el('desk').querySelector('button').remove()
 el('desk').querySelector('h1').insertAdjacentHTML('afterend','<form id="instant" style="display:flex;gap:8px;align-items:center"><input aria-label="Ask your tutor" required maxlength="2000" placeholder="What would you like to understand?"><button class="study">Ask →</button></form>')
-el('instant').insertAdjacentHTML('beforebegin','<button type="button" id="directorIntro" class="study">▶ Dr. Khorshid · AI voice introduction</button>')
+el('instant').insertAdjacentHTML('beforebegin','<button type="button" id="directorIntro" class="study">▶ Prof. Khorshid · AI voice introduction</button>')
 el('desk').insertAdjacentHTML('beforeend','<details id="directorTranscript"><summary>Introduction transcript</summary><p></p><small>Live replies use browser voices.</small></details>')
 el('directorTranscript').querySelector('p').textContent=PERSONAS.khorshid.greeting
 el('directorIntro').onclick=()=>{

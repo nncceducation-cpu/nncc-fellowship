@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Practical AI in Medicine | Instructor studio</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#f3f7f7;color:#16314a;font:16px/1.55 system-ui}main{max-width:1100px;margin:auto;padding:20px}header{background:linear-gradient(120deg,#102945,#116963);color:white;padding:24px 30px;border-radius:22px}h1,h2{font: bold 2em Georgia;margin:6px 0}h2{font-size:1.45em}small,strong{font-weight:650}header small{letter-spacing:2px;color:#adebda}section,aside{background:white;border:1px solid #dce6eb;border-radius:18px;padding:20px;min-width:0}article{display:grid;grid-template-columns:285px 1fr;gap:16px;margin-top:16px}button,select,input,textarea{font:inherit;max-width:100%;color:inherit}button,select,input[type=text],textarea{padding:9px 13px;border-radius:11px;border:1px solid #bcd4d7;background:white;margin:4px 2px}button{cursor:pointer;font-weight:600}button:hover,button.on,.primary{background:#096b65;color:white}select,textarea{width:100%}label,summary{font-weight:600;display:block;margin-top:12px}summary{cursor:pointer;color:#0a6661}#log{max-height:365px;overflow:auto}#log p,#feedback{white-space:pre-wrap;background:#eef7f5;border-radius:14px;padding:15px;overflow-wrap:anywhere}#log .me{background:#f2f4fb;margin-left:10%}form{display:flex}form input{min-width:0;flex:1}#source{color:#126858;font-size:.9em}details{border-top:1px solid #dce6eb;margin-top:15px}input[type=range]{width:100%;accent-color:teal}#feedback:empty{display:none}@media(max-width:730px){article{display:flex;flex-direction:column}main{padding:8px}header,section,aside{padding:14px}h1{font-size:1.55em}aside{order:2}}</style>
 <main><header><small>NNCC  /  INSTRUCTOR STUDIO</small><h1>Practical AI in Medicine</h1>Practical Applications for Healthcare Professionals</header>
-<article><aside><h2>Your instructor</h2><select id=coach aria-label=Instructor><option>Sharon · Explain</option><option>Urvish · Practise</option><option>Khorshid · Challenge</option></select><p>Simulated teaching styles with browser voices. Guided course answers, no live faculty connection.</p>
+<article><aside><h2>Your instructor</h2><select id=coach aria-label=Instructor><option>Sharon · Explain</option><option>Urvish · Practise</option><option>Prof. Khorshid · Challenge</option></select><p>Simulated teaching styles with browser voices. Guided course answers, no live faculty connection.</p>
 <label for=rate>Voice speed · <output id=speed></output></label><input type=range min=.75 max=3 step=.05 value=1.2 id=rate>
 <button id=talk>Start voice</button><button id=stop>Stop</button><div id=status role=status></div><p>Voice may use your browser’s speech service. Use fictional examples only.</p><label><input type=checkbox id=keep> Remember topic, instructor and level on this device</label></aside>
 <section><h2 id=heading></h2><select id=topics aria-label="Choose a lesson"></select><div id=source></div>
@@ -77,10 +77,10 @@ ask=async q=>{
  }catch{if(id===turn)guided(q)}finally{model?.destroy()}
 }
 const opening=document.createElement('details')
-opening.innerHTML='<summary>Dr. Khorshid Mohammad · AI-generated voice</summary><p></p><small>Live replies use browser voices.</small>'
+opening.innerHTML='<summary>Prof. Khorshid Mohammad · AI-generated voice</summary><p></p><small>Live replies use browser voices.</small>'
 opening.querySelector('p').textContent=director.text
 const playIntro=document.createElement('button')
-playIntro.textContent='▶ Dr. Khorshid · AI voice introduction'
+playIntro.textContent='▶ Prof. Khorshid · AI voice introduction'
 playIntro.className='primary'
 topics.before(playIntro,opening)
 playIntro.onclick=()=>{
@@ -90,7 +90,7 @@ playIntro.onclick=()=>{
  intro.play().catch(error=>{if(error.name!=='AbortError')$('status').textContent='Audio unavailable. Open the transcript above.'})
 }
 intro.onplay=()=>{playIntro.textContent='■ Stop introduction';opening.open=true}
-intro.onpause=intro.onended=()=>{playIntro.textContent='▶ Dr. Khorshid · AI voice introduction'}
+intro.onpause=intro.onended=()=>{playIntro.textContent='▶ Prof. Khorshid · AI voice introduction'}
 rate.addEventListener('input',()=>{intro.playbackRate=+rate.value})
 explain()
 </script></html>
