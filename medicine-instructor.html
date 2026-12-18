@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Practical AI in Medicine | Instructor studio</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#f3f7f7;color:#16314a;font:16px/1.55 system-ui}main{max-width:1100px;margin:auto;padding:20px}header{background:linear-gradient(120deg,#102945,#116963);color:white;padding:24px 30px;border-radius:22px}h1,h2{font: bold 2em Georgia;margin:6px 0}h2{font-size:1.45em}small,strong{font-weight:650}header small{letter-spacing:2px;color:#adebda}section,aside{background:white;border:1px solid #dce6eb;border-radius:18px;padding:20px;min-width:0}article{display:grid;grid-template-columns:285px 1fr;gap:16px;margin-top:16px}button,select,input,textarea{font:inherit;max-width:100%;color:inherit}button,select,input[type=text],textarea{padding:9px 13px;border-radius:11px;border:1px solid #bcd4d7;background:white;margin:4px 2px}button{cursor:pointer;font-weight:600}button:hover,button.on,.primary{background:#096b65;color:white}select,textarea{width:100%}label,summary{font-weight:600;display:block;margin-top:12px}summary{cursor:pointer;color:#0a6661}#log{max-height:365px;overflow:auto}#log p,#feedback{white-space:pre-wrap;background:#eef7f5;border-radius:14px;padding:15px;overflow-wrap:anywhere}#log .me{background:#f2f4fb;margin-left:10%}form{display:flex}form input{min-width:0;flex:1}#source{color:#126858;font-size:.9em}details{border-top:1px solid #dce6eb;margin-top:15px}input[type=range]{width:100%;accent-color:teal}#feedback:empty{display:none}@media(max-width:730px){article{display:flex;flex-direction:column}main{padding:8px}header,section,aside{padding:14px}h1{font-size:1.55em}aside{order:2}}</style>
 <main><header><small>NNCC  /  INSTRUCTOR STUDIO</small><h1>Practical AI in Medicine</h1>Practical Applications for Healthcare Professionals</header>
-<article><aside><h2>Teaching style</h2><select id=coach aria-label="Teaching style"><option>Sharon · Explain</option><option>Urvish · Practise</option><option>Prof. Khorshid · Challenge</option></select><p>Prof. Khorshid’s AI voice narrates the prepared lessons for all three teaching styles. New, unscripted replies use your browser’s voice.</p>
+<article><aside><h2>Teaching style</h2><select id=coach aria-label="Teaching style"><option>Sharon · Explain</option><option>Urvish · Practise</option><option>Prof. Khorshid · Challenge</option></select><p>Choose Prof. Khorshid for his AI-generated narration of prepared answers. Sharon, Urvish and custom replies use browser voices.</p>
 <details style="margin:12px 0;min-width:0"><summary style="cursor:pointer;font-weight:600">Custom reply voices</summary><div id="reply-voices" style="margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr)"></div></details>
 <label for=rate>Voice speed · <output id=speed></output></label><input type=range min=.75 max=3 step=.05 value=1.2 id=rate>
 <button id=talk>Start voice</button><button id=stop>Stop</button><div id=status role=status></div><p>Voice may use your browser’s speech service. Use fictional examples only.</p><label><input type=checkbox id=keep> Remember topic, instructor and level on this device</label></aside>
@@ -25,7 +25,7 @@ intro.src=director.url
 let player=null,clips=[]
 function labelVoice(){
  $('read').textContent=player||utter?'Stop reading':'Listen'
- $('narrator').textContent=clips.length?'Prof. Khorshid Mohammad · AI-generated narration':'Browser voice · Custom reply'
+ $('narrator').textContent=clips.length?'Prof. Khorshid Mohammad · AI-generated narration':'Browser voice · '+coach.selectedOptions[0].text
 }
 function stopReader(){
  const old=player
@@ -37,7 +37,7 @@ function stopReader(){
 }
 function halt(){intro.pause();intro.currentTime=0;live=false;stopReader();mic?.abort();$('talk').textContent='Start voice';$('status').textContent=''}
 function narrate(){
- if(!clips.length){speak(last);labelVoice();return}
+ if(coach.selectedIndex!==2||!clips.length){speak(last);labelVoice();return}
  const audio=player=new Audio(),queue=clips.slice()
  labelVoice()
  function failed(){
@@ -79,12 +79,12 @@ function say(t,me=false,tracks=[]){
   if(live&&mic)halt()
   intro.pause()
   stopReader()
-  last=t;clips=tracks;labelVoice()
+  last=t;clips=coach.selectedIndex===2?tracks:[];labelVoice()
   if(live)narrate()
  }
  $('log').append(p);$('log').scrollTop=$('log').scrollHeight
 }
-function explain(){showMedicineQuestions();let r=current(),i=rows.indexOf(r),core='explain-'+i,tracks=[[core],['practice',core,'checks'],['question-'+i,core]][coach.selectedIndex];if(level>1)tracks.push('stretch');$('options').replaceChildren();$('feedback').textContent='';$('source').textContent='Course reference · '+r[0]+' / '+r[1];say([r[2],'Try this with a fictional example. '+r[2]+' How would you document your checks?',r[3]+' Think it through first. '+r[2]][coach.selectedIndex]+(level>1?' What failure could still escape this check?':''),false,tracks);save()}
+function explain(){playIntro.style.display=opening.style.display=coach.selectedIndex===2?'':'none';showMedicineQuestions();let r=current(),i=rows.indexOf(r),core='explain-'+i,tracks=[[core],['practice',core,'checks'],['question-'+i,core]][coach.selectedIndex];if(level>1)tracks.push('stretch');$('options').replaceChildren();$('feedback').textContent='';$('source').textContent='Course reference · '+r[0]+' / '+r[1];say([r[2],'Try this with a fictional example. '+r[2]+' How would you document your checks?',r[3]+' Think it through first. '+r[2]][coach.selectedIndex]+(level>1?' What failure could still escape this check?':''),false,tracks);save()}
 function test(){let r=current(),box=$('options');box.replaceChildren();say(r[3]+' A. '+r[4]+'. B. '+r[5],false,['quiz-'+rows.indexOf(r)]);[4,5].forEach(i=>{let b=document.createElement('button');b.textContent=(i===4?'A. ':'B. ')+r[i];b.onclick=()=>{box.replaceChildren();let ok=i===4+rows.indexOf(r)%2;level=ok?level+1:0;say((ok?'Correct. ':'Revisit this. The best answer is '+r[4+rows.indexOf(r)%2]+'. ')+r[2]+(ok?' Now give an example of your own.':''),false,ok?['correct','explain-'+rows.indexOf(r),'example']:['retry-'+rows.indexOf(r),'explain-'+rows.indexOf(r)]);save()};box.append(b)})}
 function ask(q){say(q,true);let s=q.trim().toLowerCase();if($('options').children.length&&/^(a|b|one|two|1|2)\.?$/.test(s))return $('options').children[/^(b|two|2)/.test(s)?1:0].click()
  if(/quiz|test me|challenge me/.test(s))return test()
@@ -132,8 +132,9 @@ opening.querySelector('p').textContent=director.text
 const playIntro=document.createElement('button')
 playIntro.textContent='▶ Prof. Khorshid · AI voice introduction'
 playIntro.className='primary'
-topics.before(playIntro,opening)
+topics.before(playIntro,opening);playIntro.style.display=opening.style.display=''
 playIntro.onclick=()=>{
+ if(coach.selectedIndex!==2)return
  if(!intro.paused){halt();return}
  halt()
  intro.playbackRate=+rate.value
