@@ -44,6 +44,7 @@ function showMedicineQuestions(){
     topics.selectedIndex=index
     say(question,true)
     explain()
+    showWorked(question)
     $('log').scrollIntoView({block:'nearest'})
    }
    box.append(button)
