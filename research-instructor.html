@@ -2184,8 +2184,13 @@ async function submitChatPrompt(rawText){
 let text=rawText.trim().slice(0,2000);if(!text||waiting)return
 const g=gen,person=state.persona,input=el('chat-input')
 let follow=/^(why|explain more|tell me more|another example|go on|continue|simpler|what else)\b/i.test(text);let r=matchNotes(text),ids=[...new Set(r.map(x=>x.v.id))].slice(0,2),id=ids[0],out='',mode='Course notes'
+const prepared=researchQuestions.flat().find(([lecture,q])=>q===text&&db.lessons.some(v=>v.id===lecture))
+if(prepared){
+ id=prepared[0];ids=[id];mode='High-yield review'
+ out=prepared[2]+'\n\n'+({sharon:'How would you explain that in your own words?',urvish:'How would you check this in practice?',khorshid:'How would you apply this to your own project?'})[person]
+}
 let protect=isAssignmentAnswerRequest(text)||/assignment|answer key|graded|correct option|check my answer|mark my/i.test(text)||db.forms.some(f=>f.split('\n').some(l=>l.length>48&&text.toLowerCase().includes(l.toLowerCase().slice(0,48))))
-if(!protect && !follow && !sessionModel && /^(explain |what is |how does |how do i |tell me about )?(pdsa|heterogeneity|confounding|publication bias|randomi[sz]ation|prisma|pico|skewed data|informed consent)[?.! ]*$/i.test(text)){let c=cases.find(c=>text.toLowerCase().includes(c[0]));if(c){out=c[1];ids=[c[2]];mode='Guided practice'}}
+if(!out && !protect && !follow && !sessionModel && /^(explain |what is |how does |how do i |tell me about )?(pdsa|heterogeneity|confounding|publication bias|randomi[sz]ation|prisma|pico|skewed data|informed consent)[?.! ]*$/i.test(text)){let c=cases.find(c=>text.toLowerCase().includes(c[0]));if(c){out=c[1];ids=[c[2]];mode='Guided practice'}}
 if(out){}else if(protect){out='I can help you reason through the method. Open Draft Coach for a checklist, or tell me the concept you want to practise with a different example.';ids=[]}
 else if(/^(hello|hi|hey)\b|switch to|talk to me as|study plan|plan my|quiz me/i.test(text)||!r.length){
 if(!r.length&&!/hello|hi\b|hey|switch|talk to|plan|quiz/i.test(text))out='I couldn’t find that in the lecture notes. Try a lesson number or tell me what you are trying to decide.'
@@ -2201,7 +2206,7 @@ try{let prompt='You are an AI teaching assistant. Never impersonate faculty. Use
 let clone=await sessionModel.clone();try{out=await clone.prompt(prompt);mode='On-device AI · Verify with notes'}finally{clone.destroy()}}catch{mode='Local AI unavailable · Lecture excerpts'}finally{waiting=false;input.disabled=false;el('engine').textContent='On-device AI'} }
 }
 if(g!==gen)return
-learning.push({id,text,answer:out});state.chatMessages.push({role:'user',text},{role:'assistant',persona:person,text:out,ids,mode});input.value='';renderChatMessages();el('chat-form').scrollIntoView({block:'center'});input.focus({preventScroll:true})
+learning.push({id,text,answer:out});state.chatMessages.push({role:'user',text},{role:'assistant',persona:person,text:out,ids,mode});if(!prepared||input.value.trim()===text)input.value='';renderChatMessages();el('chat-form').scrollIntoView({block:'center'});input.focus({preventScroll:true})
 }
 document.addEventListener('DOMContentLoaded',()=>{
 document.body.insertAdjacentHTML('beforeend','<style>.study{background:#edf6f3;color:#10574f;border:1px solid #badad2;padding:8px 13px;margin:4px 5px 4px 0;border-radius:10px;font-size:14px;text-align:left}.study:hover,.study:focus{background:#d0eee5}#book{margin:auto;padding:25px;width:min(760px,94vw);max-height:86vh;border-radius:20px;color:#183745}#book::backdrop{background:#0d3043aa}#chat-messages .leading-relaxed{white-space:pre-line}#desk{background:linear-gradient(112deg,#112e40,#136a63);border-radius:22px;color:white;padding:24px}#desk summary{cursor:pointer;margin-top:12px}#desk input{color:#153441;width:100%;border-radius:10px;padding:10px;margin:12px 0}#hits{max-height:285px;overflow:auto}</style><dialog id="book"><button class="study sticky top-0 float-right" onclick="el(\'book\').close()">Close ×</button><article id="reading"></article></dialog>')
@@ -2235,5 +2240,5 @@ const cases=[
 ['pico','Try this fictional example. For trainees, does a weekly practice session improve four-week retention compared with reading alone? The population is trainees, the intervention is practice, the comparison is reading, and the outcome is retention. How would you measure that outcome?','8.1'],
 ['skewed data','Picture five waiting times in minutes. They are 4, 5, 5, 6 and 80. The mean is 20 minutes, but the median is 5. Which would you use to describe a typical visit, and what would you report about the long wait?','0.5'],
 ['informed consent','Imagine a volunteer who signs a form but cannot describe what will happen. The signature alone tells you little about understanding. How would you invite the volunteer to explain the study in their own words?','0.3']]
-</script><script src="portal-config.js"></script><script src="studio-lib/mammoth.js"></script><script src="studio-docs.js?v=free1"></script><script src="studio-live.js?v=voices2"></script><script src=studio-module.js></script></body>
+</script><script src="portal-config.js"></script><script src="studio-lib/mammoth.js"></script><script src="studio-docs.js?v=free1"></script><script src="studio-live.js?v=voices2"></script><script src="studio-module.js?v=questions1"></script><script src="research-questions.js"></script></body>
 </html>

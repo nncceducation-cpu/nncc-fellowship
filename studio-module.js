@@ -18,7 +18,7 @@ el('desk').firstElementChild.textContent='Module '+label+' · AI instructor'
 el('desk').querySelector('details summary').textContent='Review this module’s lecture notes'
 el('desk').querySelectorAll('details')[1].remove()
 el('instant').querySelector('input').placeholder=prompts[m]
-let example=document.createElement('button');example.className='study';example.textContent=prompts[m];example.onclick=()=>submitChatPrompt(prompts[m]);el('instant').after(example)
+
 let sel=el('draft-module-select');sel.value='M'+m;sel.dispatchEvent(new Event('change'));sel.disabled=true
 state.contextVideoId=first
 el('resume').textContent='Review '+first
