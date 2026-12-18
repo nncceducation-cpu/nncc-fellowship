@@ -40,7 +40,7 @@ submitChatPrompt=async function(q){
  if(state.chatMessages.length<=old)return
  const last=state.chatMessages.at(-1)
  if(last.ids?.length)memory.last=last.ids[0]
- remember();if(active){el('report').textContent='Speaking…';say(last.text,who,true)}
+ remember();if(active){el('report').textContent='Speaking…';if(!playPrepared(last,()=>{if(active)listen()}))say(last.text,state.persona,true)}
 }
 document.addEventListener('DOMContentLoaded',()=>{
  el('instant').insertAdjacentHTML('afterend','<div><button class="study" id="talk">Start voice</button><button class="study" id="simplify">I’m stuck</button><button class="study" id="ready">I understand</button></div><div id="report" role="status"></div><label><input style="width:auto" id="keep" type="checkbox"> Remember my last lecture, tutor and level on this device</label><p class="text-xs">Voice may use browser speech services. Use fictional data only.</p>')
