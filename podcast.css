@@ -5,3 +5,13 @@
 .pod-intro .btn{background:white;color:var(--navy)}
 .pod iframe{display:block;border:0;border-radius:14px;margin:20px 0 10px}
 .pod p{font-size:.9rem;color:var(--muted)}
+.pod-intro{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,42px);padding:clamp(18px,3vw,34px);background:linear-gradient(125deg,#030b19,#102c49)}
+.pod-cover{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 26px #0005}
+.pod-intro h1{color:#fff1d5;font-size:clamp(2rem,4vw,3.3rem);text-wrap:balance}
+.pod-intro span{color:#edbf86}
+@media(max-width:700px){
+ .pod-intro{grid-template-columns:1fr;text-align:center}
+ .pod-cover{max-width:360px;margin:auto}
+ .pod-intro h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+ .pod-info span{display:block;margin-bottom:12px}
+}
