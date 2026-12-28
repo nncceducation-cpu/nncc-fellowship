@@ -6,6 +6,7 @@
       ["learning.html","▶","Modules","Your courses, bundles and progress",false,"modules"],
       ["portal.html","⌂","Dashboard","Your overview and next steps",false,null],
       ["portal-smart-tools.html","◈","Smart Tools","Interactive clinical education tools",false,null],
+      ["lantern-house/","✧","Lantern House","NNCC program planning ↗",false,null],
       ["portal-podcast.html","♫","Podcast","The Circuits That Make You",false,null],
       ["library.html","▤","Digital Library","Guides, media and downloads",false,"resources"],
       ["assistant.html","✦","Teaching Assistant","Ask and review course concepts",false,null]]},
@@ -29,7 +30,7 @@
     const rail=document.createElement("aside"); rail.className="side-rail"; rail.setAttribute("aria-label","Portal navigation");
     rail.innerHTML=`<div class="rail-top"><a class="rail-brand" href="learning.html"><img class="mark" src="logo-nncc.png" alt=""><span><b>NNCC Portal</b><small>Learning centre</small></span></a><button class="rail-close" type="button" aria-label="Close navigation">×</button></div>
       <label class="rail-search"><span>⌕</span><input type="search" placeholder="Find a page…" aria-label="Find a portal page"></label>
-      <nav>${GROUPS.map(g=>`<section class="rail-group" data-admin-group="${!!g.admin}"><h2>${g.label}</h2>${g.items.map(([h,ic,l,d,adm,acc])=>`<a href="${h}" data-adm="${adm}" data-acc="${acc||""}" data-search="${(l+" "+d+" "+g.label).toLowerCase()}" class="${h===here?"active":""}" ${h===here?'aria-current="page"':''}><span class="ri">${ic}</span><span class="rail-copy"><b>${l}</b><small>${d}</small></span><span class="rail-arrow">›</span></a>`).join("")}</section>`).join("")}</nav>
+      <nav>${GROUPS.map(g=>`<section class="rail-group" data-admin-group="${!!g.admin}"><h2>${g.label}</h2>${g.items.map(([h,ic,l,d,adm,acc])=>`<a href="${h}" ${h==="lantern-house/"?'target="_blank" rel="noopener"':""} data-adm="${adm}" data-acc="${acc||""}" data-search="${(l+" "+d+" "+g.label).toLowerCase()}" class="${h===here?"active":""}" ${h===here?'aria-current="page"':''}><span class="ri">${ic}</span><span class="rail-copy"><b>${l}</b><small>${d}</small></span><span class="rail-arrow">›</span></a>`).join("")}</section>`).join("")}</nav>
       <div class="rail-empty" hidden>No matching page</div>
       <div class="rail-foot"><div class="rail-avatar" id="rail-avatar">N</div><div class="rail-identity"><b id="rail-user">Member</b><small id="rail-role">NNCC learner</small></div><a href="#" id="rail-signout" title="Sign out" aria-label="Sign out">↗</a></div>`;
     document.body.appendChild(rail); document.body.classList.add("has-rail");

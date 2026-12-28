@@ -367,3 +367,5 @@ tbody td:first-child { font-weight: 600; color: var(--navy); }
 
 @media (max-width: 960px) {
   .module-grid { grid-template-column
+
+@media(min-width:1141px){.topbar .nav:has(a[href="lantern-house/"]){gap:0}.topbar .nav:has(a[href="lantern-house/"]) a{font-size:13px;padding-inline:5px}.topbar:has(a[href="lantern-house/"]) .brand{max-width:232px}}
