@@ -198,6 +198,7 @@ dialog .in{padding:24px}dialog h2{font-size:28px;margin-bottom:12px;padding-inli
 /* my work and the report */
 .work{border:1px solid var(--gold);color:#fff;text-decoration:none;display:inline-flex;align-items:center;font-weight:500}.work[aria-current]{background:var(--gold);color:#101418}
 .wtop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 56px;align-items:start}.workp>h3{margin-top:52px}
+.page p,.page li,.page b,.page small,.page h2,.page h3,.page td,.title,.panel p{overflow-wrap:anywhere}
 #wname{font-size:clamp(26px,3vw,34px);margin:26px 0 4px;overflow-wrap:anywhere}.wsub{color:var(--mute);max-width:70ch}.wnum{font-size:18px}.wnum b{font:var(--hw) 34px/1 var(--head);color:var(--acc)}
 .wsave{background:var(--wash);border-radius:10px;padding:18px 22px 10px}.wsave h3{font-size:21px;margin:0 0 8px}#sv{font-weight:600}.wsave details.box{margin:4px 0 0;border-top:1px solid var(--rule)}.wsave summary,.workp summary{min-height:44px}.wsave .ln{min-height:44px}
 .wform{display:grid;gap:14px;max-width:620px}.wform label{display:grid;gap:4px;font-size:15px}.wform [aria-invalid]{border:2px solid #a3310a}#cerr{margin:0}#cerr:empty{display:none}
@@ -208,3 +209,9 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:4px;font-wei
 .got{background:var(--wash);border-radius:10px;padding:16px 20px 4px}
 .prev{border:1.5px solid var(--mute);border-radius:10px;padding:20px 24px;max-height:60svh;overflow:auto;background:#fff;margin-bottom:18px}.prev .rep h2{font-size:32px}.prev .rep p{font-size:16px}.raw{overflow-wrap:anywhere;font-size:14px;color:var(--mute)}.btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
 @media(max-width:820px){.prev{padding:14px}}
+.foot{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;justify-content:center;padding:8px clamp(14px,3vw,48px);background:var(--deep);color:var(--line);font-size:14px;text-align:center}.foot p{margin:6px 0}.foot a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}.disc{max-width:70ch}
+@media print{.foot{display:none}}
+.docs{list-style:none;padding:0;margin:0;max-width:80ch}.docs li{padding:8px 0;border-bottom:1px solid var(--rule)}.docs li>*{display:block}.docs li>span{font-size:14px;color:var(--mute)}.docs li>a{padding:10px 0 2px}
+.strand{overflow-x:clip}
+.btn:focus-within{outline:2px solid currentColor;outline-offset:3px}
+.wait{position:fixed;inset:35% 0 auto;z-index:50;margin:auto;max-width:460px;padding:14px 22px;background:#fff;color:#111;border-radius:10px;text-align:center}.wait[hidden],body[data-ready] .wait{display:none}

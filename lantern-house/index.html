@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=en2">
 <style>:root{color-scheme:light;--paper:#0f4340;--deep:#0a2c2b;--line:#d9ece4;--soft:#a4c8bd;--gold:#f0b35c;--glow:#ffd48a;--pearl:radial-gradient(circle at 40% 34%,#fffdf5 0 18%,#ffe9b8 46%,#ffc765 78%,#e09a35);--nacre:linear-gradient(100deg,#fff4d9,#e7f5ea 60%,#fdf0d2);--sheet:#fbfcfa;--ink:#10231f;--mute:#4b625b;--rule:#d2ddd7;--wash:#eaf2ed;--acc:#1c6b52;--link:#17654f;--ca:#174f63;--ce:#2c6a2f;--ci:#8a4b12;--warnbg:#fde6d6;--warnink:#5f2606;--focus:#ff9b3d;--head:"Schibsted Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;--ahead:"IBM Plex Sans Arabic",sans-serif;--hw:600;--text:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}</style>
 </head><body>
-<a class="skip" href="#log">Skip the drawing and go to the progress list</a>
+<a class="skip" href="#log" data-t="skip">Skip the drawing and go to the progress list</a>
 <header class="top"><a class="brand" href="#house"><b>The Lantern House</b><span>A home for newborn brain care</span></a>
 <nav class="nav" aria-label="Main"><a href="#start" data-t="start">Start here</a><a href="#house" data-t="house">House</a><a href="#log" data-t="log">Progress</a><a href="#inspector" data-t="inspector">Inspector</a><a href="#library" data-t="library">Library</a><a href="#sources" data-t="sources">Sources</a></nav>
 <button class="tool" id="find" data-t="find">Find</button><a class="tool work" id="work" href="#work" data-t="work">My work</a></header>
@@ -25,7 +25,11 @@
 </div></section>
 <section id="page" class="page" hidden></section>
 </main>
+<footer class="foot"><p data-t="discs">For program planning and education only. Not medical advice, and not an accreditation.</p><a href="#disclaimer" data-t="disc">Read the full disclaimer</a></footer>
 <dialog aria-label="Dialog"></dialog><div class="toast" id="toast" role="status" hidden></div>
 <script>window.SITE={"contact": "sarnatnncc@gmail.com", "id": "lantern", "hz": [0.125, 0.012], "img": "img/", "paper": "#0f4340", "ink": "#d9ece4", "gold": "#f0b35c", "glow": "#ffcb78", "name": ["The Lantern House of the Newborn Brain", "بيت الضياء لدماغ المولود"], "short": ["The Lantern House", "بيت الضياء"], "sub": ["A home for newborn brain care", "بيت لرعاية دماغ المولود"], "place": ["Your NNCC program", "برنامجكم للعناية العصبية"], "sheet": ["Garden front", "واجهة الحديقة"], "done": ["The house is complete", "اكتمل البيت"], "pos": {"tower": {"p": [0.506, 0.32], "l": [-170, -40]}, "batt": {"p": [0.4, 0.322], "l": [-200, -30]}, "wind": {"l": [150, -50]}, "train": {"l": [250, -60]}, "crew": {"p": [0.505, 0.425], "l": [330, -14]}, "merch": {"p": [0.53, 0.56], "l": [300, -10]}, "scale": {"l": [200, 60]}, "harb": {"p": [0.8, 0.685], "l": [60, 80]}, "diw": {"p": [0.36, 0.54], "l": [-180, 90]}, "yard": {"l": [-60, -100]}, "door": {"l": [-10, 165]}, "fnd": {"l": [190, 110]}, "sea": {"l": [-110, 50]}, "r7": {"p": [0.545, 0.452]}, "r3": {"p": [0.392, 0.41]}, "r1": {"p": [0.362, 0.428]}, "r2": {"p": [0.328, 0.444]}, "r6": {"p": [0.645, 0.443]}, "r4": {"p": [0.615, 0.461]}, "r5": {"p": [0.585, 0.479]}}}</script>
-<script type="module" src="app.js?v=en1"></script>
+<div class="wait" id="wait" hidden><p>The page is taking long to load. Check your connection, then reload.</p><p lang="ar" dir="rtl">يستغرق تحميل الصفحة وقتاً طويلاً. تحقق من الاتصال ثم أعد التحميل.</p></div>
+<noscript><div class="wait"><p>This site needs JavaScript. Turn it on in your browser, then reload.</p></div></noscript>
+<script>setTimeout(function(){if(!document.body.dataset.ready)document.getElementById('wait').hidden=false},12000)</script>
+<script type="module" src="app.js?v=en2"></script>
 </body></html>
