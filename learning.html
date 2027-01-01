@@ -263,6 +263,11 @@
   }
 
   // ---------- Course detail ----------
+  function sarnatPractice(title){
+    const name=title.toLowerCase().replace(/[^a-z0-9]+/g,' ')
+    return /neuro(?:logical|logic)? (?:clinical )?exam/.test(name) && /targeted|hie|encephalopathy/.test(name) || /\bhie identification\b|identification of hie\b/.test(name)
+  }
+  const sarnatPanel="<details class=\"sarnat-practice\" style=\"margin:18px auto 26px;border:1px solid #c2dbdb;border-radius:15px;background:white;color:#123151;overflow:hidden\">\n<summary style=\"padding:18px;cursor:pointer;font-weight:700;background:#e8f6f5\">Sarnat Exam · Interactive bedside simulation</summary>\n<div style=\"padding:12px\"><p>Practise the targeted neonatal neurological examination and HIE identification. For education only. Use simulated cases.</p>\n<a href=\"https://nncceducation-cpu.github.io/SARNATHIE/?v=4\" target=\"_blank\" rel=\"noopener noreferrer\">Open simulation in a new tab ↗</a></div>\n<iframe title=\"Sarnat Exam bedside simulation\" src=\"https://nncceducation-cpu.github.io/SARNATHIE/?v=4\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen style=\"display:block;width:100%;height:85vh;min-height:620px;border:0\"></iframe></details>";
   async function showCourse(cid){
     const { data:course } = await sb.from("courses").select("*").eq("id",cid).single();
     if(!course){ root.innerHTML='<div class="empty">Course not found. <a href="learning.html">All courses</a></div>'; return; }
@@ -297,6 +302,7 @@
     root.innerHTML=`<p class="crumbs"><a href="learning.html">← All courses</a></p>
       <div class="p-head"><h1>${esc(course.title)}</h1>${course.description?`<p>${esc(course.description)}</p>`:''}
       ${isAdmin?`<p class="small-link"><a href="authoring.html">✎ Edit this course in the builder</a></p>`:''}</div>
+      ${sarnatPractice(course.title)?sarnatPanel:''}
       ${total>0?`<div class="prog" style="max-width:320px"><i style="width:${Math.round(dn/total*100)}%"></i></div><p class="small-link">${dn}/${total} lessons · ${Math.round(dn/total*100)}%</p>`:''}
       ${certBtn}
       ${(chs||[]).map((ch,chapterIndex)=>{ const ls=byMod[ch.id]||[], chDone=ls.filter(l=>done.has(l.id)).length, ud=unlockDate(ch), shouldOpen=ch.id===firstIncompleteId||(!firstIncompleteId&&chapterIndex===0);
